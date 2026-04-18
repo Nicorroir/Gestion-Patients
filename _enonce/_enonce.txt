@@ -1,0 +1,121 @@
+                           EXAMEN DE POO
+                   Examen final - Première session
+
+Dans un hôpital, un institut de revalidation ou une maison de repos,
+il est nécessaire de pouvoir gérer la disponibilité et l'affectation
+de lit aux patients, ainsi que d'assurer le suivi de leurs médications.
+
+Soit pour représenter la répartition des lits dans les chambres,
+et le regroupement des chambres par "aile" de bâtiment, voici la
+structure hiérarchique à 2 niveaux qui est stockée dans le fichier
+texte/csv "statiques.txt" :
+
+A \t [nom d'aile de bâtiment]
+   C \t [numéro de chambre] \t [nombre de lits]
+
+où un nom d'aile de bâtiment doit être une chaîne de caractères,
+   comprenant au moins un caractère significatif,
+   et en garantissant l'unicité de ces noms pour l'ensemble des ailes
+   
+où un numéro de chambre est une valeur entière strictement positive,
+   et en garantissant leur unicité par aile
+   (il n'est pas obligatoire que les numéros se suivent de manière continue)
+   (il n'est pas obligatoire que les numéros commencent à partir de 1)
+   
+où un nombre de lits est une valeur entière
+   devant être comprise entre 1 et 4
+
+Indépendamment de la hiérarchie structurelle ci-dessus,
+ce fichier "statiques.txt" contient également une liste des médicaments
+gérés par l'institut et pouvant donc être prescris aux patients :
+
+M \t [code de médicament] \t [nom de médicament]
+
+où un code de médicament doit être une chaîne d'exactement 26 caractères,
+   en garantissant l'unicité de ces codes pour l'ensemble des médicaments,
+   et pour lequel les caractères qui le composent font partie de l'ensemble
+   des 32 lettres majuscules non accentuées et chiffres suivants :
+                +---+---+---+---+---+---+---+---+
+                | A | B | C | D | E | F | G | H |
+                | I | J | K | L | M | N | O | P |
+                | Q | R | S | T | U | V | W | X |
+                | Y | Z | 2 | 3 | 4 | 5 | 6 | 7 |
+                +---+---+---+---+---+---+---+---+
+                code d'exemple : FIAZG3ROOVFUJIAXKRNFK26NEI
+
+où un nom de médicament doit être une chaîne de caractères,
+   comprenant au moins un caractère significatif,
+   et en garantissant l'unicité de ces noms pour l'ensemble des médicaments
+
+Un autre fichier texte/csv, nommé "dynamiques.txt", contient quant à lui
+les informations relatives aux patients, et ce, au travers d'une hiérarchie
+à 2 niveaux :
+
+P \t [nom du patient] \t [genre] \t [nom d'aile de bâtiment] \t [numéro de chambre] \t [numéro de lit]
+   M \t [code de médicament] \t [moment de prise du médicament] \t [quantité à prendre]
+
+où un nom de patient, qui contient en fait nom de famille et prénom(s),
+   doit être une chaîne de caractères,
+   comprenant au moins un caractère significatif,
+   et en garantissant l'unicité de ces noms pour l'ensemble des patients
+   
+où un genre de patient est :
+   - soit la lettre majuscule M pour masculin
+   - soit la lettre majuscule F pour féminin
+
+où un nom d'aile de bâtiment doit être une chaîne de caractères,
+   correspondant à un nom d'aile de bâtiment
+   répertorié au sein de la hiérarchie structurelle de l'institut
+
+où un numéro de chambre où sera logé le patient doit être un nombre entier,
+   correspondant à un numéro de chambre existante
+   au sein de l'aile de bâtiment indiquée
+   
+où un numéro de lit où sera affecté le patient doit être un nombre entier,
+   compris entre 1 et le nombre de lits existants dans la chambre spécifiée
+   de l'aile de bâtiment spécifiée
+   
+où un code de médicament prescrit à un patient doit être une chaîne
+   de 26 caractères faisant parties des 32 lettres/chiffres admissibles,
+   correspondant à un code de médicament répertorié au sein du listing
+   des médicaments gérés par l'institut
+   
+où un moment de prise du médicament est une chaîne de caractères devant
+   faire partie de la liste chronologiquement ordonnancée suivante :
+                +----+-------------------+
+                |  1 | avant le déjeuner |
+                |  2 | au déjeuner       |
+                |  3 | après le déjeuner |
+                |  4 | dans l'avant-midi |
+                |  5 | avant le diner    |
+                |  6 | au diner          |
+                |  7 | après le diner    |
+                |  8 | dans l'après-midi |
+                |  9 | avant le souper   |
+                | 10 | au souper         |
+                | 11 | après le souper   |
+                | 12 | dans la soirée    |
+                | 13 | en début de nuit  |
+                | 14 | en milieu de nuit |
+                | 15 | en fin de nuit    |
+                +----+-------------------+
+
+où une quantité de médicament à prendre à un moment donné
+   est une valeur entière comprise entre 1 et 3
+Quelques règles supplémentaires doivent être garanties
+quant à l'affectation d'une chambre et d'un lit à un patient :
+- le lit ne doit pas être déjà affecté à un autre patient
+- la chambre ne peut contenir que des patients de même genre (M/F)
+
+Après chargement des données des fichiers texte/csv détaillés ci-dessus,
+l'application doit générer un rapport reprenant,
+- par aile de bâtiment occupée,
+- pour chaque aile par chambre occupée,
+- et pour chaque chambre par lit occupé,
+* le patient concerné
+* et sa médication ordonnancée chronologiquement
+
+L'application peut également indiquer,
+en préambule à l'occupation des lits et aux médications,
+des informations relatives aux erreurs rencontrées
+pendant les chargements des données statiques et dynamiques.

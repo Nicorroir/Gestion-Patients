@@ -1,0 +1,2611 @@
+<!doctype html>
+
+<html lang="fr">
+
+	<head>
+		<meta charset="windows-1252">
+		<meta http-equiv="content-type" content="text/html;charset=windows-1252">
+		<title>Rapport de Médication Hospitalier</title>
+		<style>
+		html, body { width:100%; height:100%; margin:0px; padding:0px; }
+		body>* { margin:0px; padding:0px; }
+		body { display:table; }
+		body>* { display:table-row; }
+		body>*:nth-child(2) { height:100%; }
+		body>header { background-color:rgba(0,0,0,0.25); }
+		body>footer { background-color:rgba(0,0,0,0.25); }
+		body>header>* { text-align:center; }
+		body>footer>* { text-align:center; }
+body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0; padding:0; }
+h2 { background:#2c3e50; color:#ecf0f1; padding:8px 16px; margin:0 0 12px 0; border-radius:4px; }
+h3 { background:#34495e; color:#ecf0f1; padding:6px 14px; margin:8px 0 6px 0; border-radius:3px; }
+.aile { margin:20px; padding:16px; background:#fff; border-radius:6px; box-shadow:0 2px 4px rgba(0,0,0,0.15); }
+.chambre { margin:10px 0; padding:10px; background:#ecf0f1; border-radius:4px; }
+.chambre-info { color:#7f8c8d; font-size:0.9em; margin-left:6px; }
+table { border-collapse:collapse; width:98%; margin:6px auto; table-layout:fixed; }
+th { background:#2980b9; color:#fff; padding:7px 10px; text-align:left; }
+td { padding:6px 10px; border-bottom:1px solid #ddd; vertical-align:top; }
+th:nth-child(1), td:nth-child(1) { width:5%;  text-align:center; }
+th:nth-child(2), td:nth-child(2) { width:20%; }
+th:nth-child(3), td:nth-child(3) { width:8%;  text-align:center; }
+th:nth-child(4), td:nth-child(4) { width:35%; }
+th:nth-child(5), td:nth-child(5) { width:5%;  text-align:center; }
+tr.occupe td { background:#eaf4fb; }
+tr.occupe:hover td { background:#d4eaf7; }
+tr.vide td { background:#eafaf1; }
+tr.vide:hover td { background:#d4f5e4; }
+.badge-genre { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.85em; color:#fff; }
+.badge-M { background:#2980b9; }
+.badge-F { background:#e91e8c; }
+.badge-vide { background:#27ae60; color:#fff; font-style:italic; padding:2px 8px; border-radius:10px; font-size:0.85em; }
+.qte { font-weight:bold; color:#e74c3c; }
+#barre-filtre { position:sticky; top:0; z-index:100; background:#2c3e50; padding:10px 20px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#barre-filtre b { color:#ecf0f1; font-size:1em; margin-right:4px; }
+#barre-filtre button { padding:6px 16px; border:none; border-radius:20px; cursor:pointer; font-size:0.9em; font-weight:bold; transition:opacity 0.2s; }
+#barre-filtre button:hover { opacity:0.85; }
+.btn-tous    { background:#95a5a6; color:#fff; }
+.btn-occupes { background:#2980b9; color:#fff; }
+.btn-vides   { background:#27ae60; color:#fff; }
+#barre-filtre button.actif { outline:3px solid #f39c12; }
+#stats { background:#34495e; color:#ecf0f1; padding:6px 20px; font-size:0.92em; letter-spacing:0.03em; }
+#stats span { font-weight:bold; margin:0 4px; }
+		</style>
+	</head>
+
+	<body>
+		<header>
+			<h1>Rapport de Médication Hospitalier</h1>
+		</header>
+		<main>
+			<div id="barre-filtre">
+				<b>Afficher :</b>
+				<button class="btn-tous    actif" onclick="filtrer('tous',    this)">Tous les lits</button>
+				<button class="btn-occupes"       onclick="filtrer('occupes', this)">Lits occup&eacute;s</button>
+				<button class="btn-vides"         onclick="filtrer('vides',   this)">Lits vides</button>
+			</div>
+			<div id="stats"></div>
+
+			<section class="aile">
+				<h2>Aile 1 &mdash; Eracles</h2>
+				<div class="chambre">
+					<h3>Chambre 1 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Lambert Aline</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; AESCULUS COMPOSÉ BOIRON pommade et suppositoire &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; OLIGOGRANUL ZINC-NICKEL-COBALT &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; ÉLUSANES MILLEPERTUIS &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; ROUVAX &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; HEXTRIL gel gingival &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Laurent Élise</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								dans l'avant-midi &mdash; VERRUFILM &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; NÉO-CODION comprimé &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; MÉDIFLOR constipation passagère n° 7 &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; ARKOGÉLULES ORTHOSIPHON &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; QUITADRILL &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; POCONÉOL N°2 &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; ORTHOSIPHON BOIRON &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 2 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit vide">
+							<td>1</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Noël Jules</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								dans l'avant-midi &mdash; HÉPATO SOLUTINES &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; PILOSURYL &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; NEUROCYNÉSINE &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; CORICIDE LE DIABLE &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; ALOPEXY 2 % &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 3 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dubois Marie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; DIATISAN &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; AMUKINE &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; MÉGAMYLASE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Richard Audrey</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; BIOCALYPTOL &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; OSTEOCAL D3 &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; COCCULINE &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; VACCIN TÉTANIQUE PASTEUR &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 4 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Gauthier Pascal</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								dans l'avant-midi &mdash; OSCILLOCOCCINUM &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; ÉCONAZOLE QUALIMED ovule Générique &mdash; <span class="qte">x3</span><br>
+								dans l'apres-midi &mdash; ÉLUSANES FUCUS &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; IMEGUL &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; LACRINORM &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 5 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dupuis Sébastien</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le diner &mdash; ÉPHYDROL &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; UTEPLEX &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; NORLEVO &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; GRANIONS DE MAGNÉSIUM &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 6 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Rousseau Alex</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; ABBÉ CHAUPITRE N°44 &mdash; <span class="qte">x2</span><br>
+								apres le dejeuner &mdash; SULFARLEM &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; TRANSITOL &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; PSYLLIUM LANGLEBERT &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; SARGEMAG &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; HEXASPRAY &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; LEGALON &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; ARKOGÉLULES CYPRÈS &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 7 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Laurent Thierry</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au dejeuner &mdash; CLARIX &mdash; <span class="qte">x1</span><br>
+								apres le dejeuner &mdash; OLIGOSTIM SÉLÉNIUM &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; OLIGOSOL POTASSIUM &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; SALICAIRINE &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; TADENAN &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; ACÉTYLCYSTÉINE EG &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit vide">
+							<td>2</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 8 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Fontaine Arthur</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au dejeuner &mdash; NODEX &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; PHOLCODINE WINTHROP &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; ABBÉ CHAUPITRE N°23 &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; VIVÈNE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 9 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Janssens Manon</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; PARACÉTAMOL WINTHROP &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; FLUOCARIL BI-FLUORÉ 250 &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; ARKOVITAL C &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; SELS CALCAIRES NUTRITIFS &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Durand Caroline</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; CALTRATE VITAMINE D3 &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; CÉRUMÉNOL &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; TOT'HÉMA &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; BEROCCA &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; BÉCOZYME &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 10 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Mathieu François</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au dejeuner &mdash; MIGRALGINE &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; ONCTOSE HYDROCORTISONE &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; CALMICORT &mdash; <span class="qte">x3</span><br>
+								en debut de nuit &mdash; CLARIX &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; FONGÉRYL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Maes Sam</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au dejeuner &mdash; GASTROTISANE &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; NEUROCYNÉSINE &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; ENTEROKINASUM COMPOSÉ BOIRON &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 11 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>De Smet Didier</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								dans l'apres-midi &mdash; BASILICUM COMPLEXE N°96 &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; VICKS SIROP PECTORAL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit vide">
+							<td>2</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 12 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Renard Paul</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; VICKS SIROP PECTORAL &mdash; <span class="qte">x1</span><br>
+								au dejeuner &mdash; PASSIFLORA GHL &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; DICYNONE &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; RELVÈNE &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; ÉLUSANES REINE-DES-PRÉS &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; NUROFEN gel &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Durand Michel</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; ARKOGÉLULES GINSENG &mdash; <span class="qte">x2</span><br>
+								au dejeuner &mdash; ARKOGÉLULES FRAGON &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; SEPIA COMPLEXE N°20 &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; MERCRYL solution moussante &mdash; <span class="qte">x3</span><br>
+								au souper &mdash; UVESTÉROL A, D, E, C &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 13 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Durand Pauline</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; TROPHIRÈS COMPOSÉ &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; HYPERICUM COMPLEXE N°26 &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; ARKOGÉLULES ANGÉLIQUE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 14 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit vide">
+							<td>1</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Bernard Andréa</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; POCONÉOL N°31 &mdash; <span class="qte">x1</span><br>
+								au dejeuner &mdash; LAROSCORBINE comprimé &mdash; <span class="qte">x1</span><br>
+								apres le dejeuner &mdash; DERMOCUIVRE &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; CALCAREA COMPOSÉ BOIRON &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; ARKOGÉLULES FENOUIL &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; ULCAR &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; PHYTOTUX &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; HELONIAS COMPOSÉ BOIRON &mdash; <span class="qte">x3</span><br>
+								en fin de nuit &mdash; VITATHION &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 15 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Bernard Jean</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								apres le diner &mdash; GÉLUCYSTINE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Michel Antoine</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; OMACOR &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; CLIMAXOL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 16 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dupuis Alex</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; GRANIONS DE BISMUTH &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; OLIGOGRANUL CUIVRE-OR-ARGENT &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; CRÈME AU CALENDULA &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; COQUELUSÉDAL PARACÉTAMOL Adulte et Enfant &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 17 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Martin Lou</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; CARBOCISTÉINE RATIOPHARM Générique &mdash; <span class="qte">x1</span><br>
+								au dejeuner &mdash; EAU OXYGÉNÉE GIFRER &mdash; <span class="qte">x1</span><br>
+								apres le dejeuner &mdash; CIRKAN comprimé &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; NÉO-MERCAZOLE &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; MUTAGRIP &mdash; <span class="qte">x3</span><br>
+								en debut de nuit &mdash; ÉPITHÉA &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 18 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Vincent Julie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; PECTOSAN EXPECTORANT &mdash; <span class="qte">x1</span><br>
+								apres le dejeuner &mdash; OLIGOSTIM ZINC &mdash; <span class="qte">x2</span><br>
+								dans l'avant-midi &mdash; L 52 &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; DÉSINTEX INFANTILE &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; CYSTINE B6 BAILLEUL &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; SULFURYL oral &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; AGIOLAX &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 19 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Lambert Julien</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; BIOTINE BAYER &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; BEPANTHEN crème &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; MÉDIFLOR calmante, troubles du sommeil n° 14 &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; OTIPAX &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Vermeulen Pierre</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								apres le dejeuner &mdash; CALCIUM TEVA &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; UPFEN &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 20 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit vide">
+							<td>1</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Masson Alex</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; GAOSÉDAL CODÉINE &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; TROXÉRUTINE BIOGARAN Générique &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 21 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Mercier Nathalie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le diner &mdash; APHILAN &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; IBUTOP &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; ARKOGÉLULES PAPAYER &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; MONOSEPT &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 22 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit vide">
+							<td>1</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Marchand Lucas</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								dans l'avant-midi &mdash; CALPEROS D3 &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; REMEX &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; KENDIX &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; CORRECTOL &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; SANTANE R 8 &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; CARENCYL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 23 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Mathieu Léa</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; VEINEVA Générique &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; PHÉNERGAN injectable &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Thomas Robin</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au diner &mdash; DENSICAL D3 &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; EXTRAIT AQUEUX DE CASSIS &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; CLARADOL CODÉINE &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; ESCINOGEL &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; DOLODENT &mdash; <span class="qte">x3</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 24 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Vincent Lou</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; ESBERIVEN &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; ABBÉ CHAUPITRE N°1 &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; IMOVAX POLIO &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 25 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Wauters Claude</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; CIMICIFUGA COMPLEXE N°21 &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; COLLUDOL &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; GIVALEX bain de bouche &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; DAFALGAN &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; BORIBEL N°7 biliaire &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; ARKOVITAL C &mdash; <span class="qte">x3</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 26 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Henry Didier</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le souper &mdash; TRIMÉTAZIDINE BIOGARAN Générique &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; CARBOCISTÉINE WINTHROP Générique &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; LOBAMINE-CYSTÉINE &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; ABBÉ CHAUPITRE N°67 &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; GASTROCYNÉSINE &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; ALPHA RENOL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 27 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Rousseau Valéry</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; GRANIONS DE MANGANÈSE &mdash; <span class="qte">x1</span><br>
+								au dejeuner &mdash; ÉOSINE AQUEUSE GILBERT &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; PASSIFLORE BOIRON &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>François Anne</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; ALAIRGIX &mdash; <span class="qte">x2</span><br>
+								apres le dejeuner &mdash; EXTRANASE &mdash; <span class="qte">x2</span><br>
+								dans l'avant-midi &mdash; XENID gel &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; IMEGUL &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; FLETAGEX &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; H.E.C. dermique et nasale &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; DIABÈNE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 28 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Claes Claude</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; OROCAL D3 &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; DOLIRHUMEPRO &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; MÉDIFLOR PECTORALE D'ALSACE n° 8 &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 29 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Gauthier Jocelyn</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au diner &mdash; HÉLICIDINE &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; CHOLÉODORON &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; ASPIRINE UPSA 500 et 1000 mg &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; HÉLICIDINE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 30 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Colin Paul</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								apres le dejeuner &mdash; ABBÉ CHAUPITRE N°59 &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; OLIGOSOL PHOSPHORE &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; POCONÉOL N°26 &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; CALCAREA COMPOSÉ BOIRON &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 31 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Bernard Antoine</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								apres le dejeuner &mdash; MALOCIDE &mdash; <span class="qte">x2</span><br>
+								dans l'avant-midi &mdash; TRANQUITAL &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; SPAGULAX &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; ESCINOGEL &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; CANTABILINE &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; ARKOGÉLULES PASSIFLORE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 32 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Muller Michel</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le diner &mdash; ANTALYRE &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; SULFURYL inhalant &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; KALEORID &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; APOMORPHINUM COMPLEXE N°97 &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 33 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Henry Aline</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le diner &mdash; LAMIDERM &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; RHINADVIL &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; TOPALKAN &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; MULTICROM &mdash; <span class="qte">x3</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 34 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Evrard Élodie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le diner &mdash; FLEET PHOSPHO-SODA &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; DIOSMINE G GAM 600 mg Générique &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; ABBÉ CHAUPITRE N°35 &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Collard Max</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; HISTO-FLUINE P &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; ABBÉ CHAUPITRE N°6 &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; OLIGOCURE &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; HYDRASTIS COMPOSÉ BOIRON &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; STREFEN &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 35 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Durand Thierry</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; MARGA &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; THLASCOSE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 36 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Robert Sasha</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; DIOVENOR &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; SÉDATIF TIBER &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; TOCOLION &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 37 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit vide">
+							<td>1</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Dupuis Lou</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; MERCALM &mdash; <span class="qte">x2</span><br>
+								apres le dejeuner &mdash; ARTHRODONT &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; MAGNÉSPASMYL &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; IMOSSEL &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; HYPOSTAMINE &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; ÉLUSANES PILOSELLE &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; VOLTARÈNE EMULGEL tube &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; GÉLUCYSTINE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 38 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Maes Sydney</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au diner &mdash; OLIGOSTIM MANGANÈSE-CUIVRE-COBALT &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; CRÈME AU CALENDULA &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Claes Andréa</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; NAAXIAFREE &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; TRIMÉTAZIDINE TÉVA Générique &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; PECTODERME &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; CAPSYL &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; DOLODENT &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; ROR VAX &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; ACÉTYLCYSTÉINE EG &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 39 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Lefèvre Claire</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le diner &mdash; TISANE DES FAMILLES &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; PLUREXID &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; LEDERFOLINE &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; PHOLCODINE WINTHROP &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 40 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Durand Sydney</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; UVICOL &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; CHELIDONIUM COMPOSÉ BOIRON &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; PECTOSAN TOUX SÈCHE &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; AMBROXOL MERCK Générique &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; NEUROFLORINE &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; PULMOFLUIDE SIMPLE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Marchand Lucie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le souper &mdash; DACRYOSÉRUM &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; MAGNÉSIUM GLYCOCOLLE LAFARGE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+			</section>
+
+			<section class="aile">
+				<h2>Aile 2 &mdash; Clémetine</h2>
+				<div class="chambre">
+					<h3>Chambre 1 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Lambert Lucie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; COQUELUSÉDAL &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; ACÉTYLCYSTÉINE TEVA &mdash; <span class="qte">x3</span><br>
+								avant le souper &mdash; AURUM COMPLEXE N°38 &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; ALODONT &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 2 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Rousseau Louis</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au diner &mdash; ANTIGRIPPINE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 3 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dubois Pascal</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; MAGNÉSPASMYL &mdash; <span class="qte">x2</span><br>
+								au dejeuner &mdash; ESBERIVEN &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; PULVIPLASMINE &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; VIRUCALM &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; VEINOSTASE &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; GAVISCONELL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 4 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Denis Marie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au souper &mdash; EDISTON &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 5 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Petit Julie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; NAZINETTE du Dr GILBERT pommade &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; ÉLUSANES REINE-DES-PRÉS &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; CALCIDIA &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; POCONÉOL N°23 &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; NIFLURIL pommade &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 6 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Marchand Eden</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; MUCOTHIOL &mdash; <span class="qte">x3</span><br>
+								dans l'avant-midi &mdash; DOLI Rhume &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; FLUOCARIL BI-FLUORÉ 250 &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; BIQUINOL &mdash; <span class="qte">x3</span><br>
+								dans l'apres-midi &mdash; TITANORÉÏNE &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; SARGENOR à la vitamine C &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; HAVRIX &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; RENUTRYL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 7 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Muller Laurent</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; AURIGOUTTE &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; MUTAGRIP &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; TISANE GARFIELD &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; SOLUTRICINE MAUX DE GORGE BICLOTYMOL &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 8 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>De Clercq Noa</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; MAALOX MAUX D'ESTOMAC &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; PHLOROGLUCINOL TEVA Générique &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; INSADOL &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; CROMOPTIC &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; POCONÉOL N°67 &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 9 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Lambert Arthur</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; SARGEMAG &mdash; <span class="qte">x1</span><br>
+								au dejeuner &mdash; JÉCOPEPTOL &mdash; <span class="qte">x1</span><br>
+								apres le dejeuner &mdash; SCLÉROCALCINE &mdash; <span class="qte">x2</span><br>
+								dans l'avant-midi &mdash; PSEUDOPHAGE &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; MERCRYLSPRAY &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 10 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dumont Nicolas</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; CALPEROS &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; OLIGOSTIM MAGNÉSIUM &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 11 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Mercier Robin</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; MARRON D'INDE BOIRON &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; MICROSOL CUIVRE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 12 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dubois François</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								apres le dejeuner &mdash; PRÉPARATION H VEINOTONIC &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; PIASCLÉDINE &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; AZULÈNE &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; PROTOVIT &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; PEPCIDAC &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 13 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Vermeulen Adrien</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								apres le diner &mdash; PROSOFT &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; HYDROCLONAZONE &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; ADVIL gel &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; KÉAL Générique &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; EFIMAG &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 14 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Petit Élise</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								dans l'avant-midi &mdash; DEXIR &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; PREXIDINE &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; CALCIDOSE &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; HEPT-A-MYL &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; DULCILARMES &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 15 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Michel Marie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; CARBOSYLANE &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; CRÈME AU CALENDULA &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; ARKOVITAL C &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 16 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>André Jean</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								apres le dejeuner &mdash; ARNICAN &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; NÉO-CODION comprimé &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; IPECA COMPLEXE N°65 &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; DOLOGYNE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 17 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>De Clercq Jocelyn</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au dejeuner &mdash; NODEX &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; HÉPATOPAN &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 18 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>De Clercq Paul</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au dejeuner &mdash; ACÉTYLCYSTÉINE SANDOZ &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; PHÉNERGAN injectable &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; ARUM TRIPHYLLUM COMPOSÉ BOIRON &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; BETASEPTIC dermique Générique &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 19 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Maes Max</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; DIOSMINE QUALIMED Générique &mdash; <span class="qte">x1</span><br>
+								au dejeuner &mdash; TRIMÉTAZIDINE ALMUS Générique &mdash; <span class="qte">x1</span><br>
+								apres le dejeuner &mdash; DOLITRAVEL &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; PASSIFLORE BOIRON &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; FLAVIASTASE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 20 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dupuis Camille</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au souper &mdash; PILOSURYL &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; YSOMEGA &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+			</section>
+
+			<section class="aile">
+				<h2>Aile 3 &mdash; Berger</h2>
+				<div class="chambre">
+					<h3>Chambre 1 <span class="chambre-info">(3 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Maes Robin</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; CRÈME DE DALIBOUR COOPER &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; UTEPLEX &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; MUCOTHIOL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Dumont Dominique</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; RATANHIA BOIRON &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; AESCULUS BOIRON pommade &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>3</td>
+							<td>Martin Sarah</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; VERRULIA &mdash; <span class="qte">x2</span><br>
+								dans l'avant-midi &mdash; MYCOSTER 8 % &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; DERMASPRAID démangeaison &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; SANTALUM COMPLEXE N°30 &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; VINICARD &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 2 <span class="chambre-info">(3 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>André Pierre</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; POCONÉOL N°17 &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; ARKOGÉLULES KOLA &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; CARBOCISTÉINE SANDOZ CONSEIL Générique &mdash; <span class="qte">x3</span><br>
+								apres le souper &mdash; PHYTAT DB &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; DRILL pastille &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; CARBOSYMAG &mdash; <span class="qte">x3</span><br>
+								en milieu de nuit &mdash; ARKOGÉLULES CHARBON VÉGÉTAL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Henry Julien</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; TISANE BORKOU &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; PULMOLL &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; ABBÉ CHAUPITRE N°48 &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; BAUME BENGUÉ &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; ABBÉ CHAUPITRE N°1 &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; STREPSILSPRAY LIDOCAÏNE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>3</td>
+							<td>Petit François</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; VASELINE STÉRILISÉE COOPER &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; ASPÉGIC &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; CALCIUM-VITAMINE D3 SANDOZ &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; TRIMÉTAZIDINE TÉVA Générique &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 3 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Richard Charlotte</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; VITAMINE B12 LAVOISIER &mdash; <span class="qte">x3</span><br>
+								apres le diner &mdash; SARVIT &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; H.E.C. rectale &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; NIVABÉTOL &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 4 <span class="chambre-info">(4 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Rousseau Lucas</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au diner &mdash; SPÉDIFEN &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Colin Benoît</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								apres le dejeuner &mdash; ARKOGÉLULES PASSIFLORE &mdash; <span class="qte">x2</span><br>
+								dans l'avant-midi &mdash; ÉLUSANES GATTILIER &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; BÉTADINE gel et pansement médicamenteux &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; OLIGO-ESSENTIELS CUIVRE &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; KARAYAL &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; CORTAPAISYL &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; ABBÉ CHAUPITRE N°6 &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit vide">
+							<td>3</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>4</td>
+							<td>Dupont Romain</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								dans l'avant-midi &mdash; ASCABIOL &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; OLIGOGRANUL SOUFRE &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; DYNAMISAN &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; OPHTALMINE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 6 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Adam Paul</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le souper &mdash; NOTGAZ &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; ACÉTYLCYSTÉINE TEVA &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; UVICOL &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; MODANE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>De Clercq Morgan</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								apres le diner &mdash; CALENDULA COMPLEXE N°89 &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; MAGNESIE SAN PELLEGRINO &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; DERMAZOL Générique &mdash; <span class="qte">x3</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 7 <span class="chambre-info">(4 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Fontaine Didier</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au diner &mdash; OXYDE DE MERCURE CHAUVIN &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; CORRECTOL &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; NIQUITIN gomme à mâcher &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; HUMEX ALLERGIE CÉTIRIZINE Générique &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; OLIGOSOL NICKEL-COBALT &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Dumont Antoine</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; BRONCALÈNE Nourrisson &mdash; <span class="qte">x3</span><br>
+								au diner &mdash; NEUROCYNÉSINE &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; ARKOGÉLULES CUPALINE &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; LEDUM COMPLEXE N°81 &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; SYMPATHYL &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; OSSOPAN &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit vide">
+							<td>3</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>4</td>
+							<td>Simon Hugo</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								en debut de nuit &mdash; FLUIMUCIL &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; IDÉOS &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 8 <span class="chambre-info">(3 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit vide">
+							<td>1</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Claes Camille</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								dans l'apres-midi &mdash; OXYPLASTINE &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; DIO Générique &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>3</td>
+							<td>Leroy Sydney</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; AMPHOSCA &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; VOCADYS &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; ÉLUSANES PASSIFLORE &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; NUROFLASH &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; CALTRATE VITAMINE D3 &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; PULMOSÉRUM &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 11 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Petit Ariel</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								dans l'apres-midi &mdash; LAMISILATE &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; GÉLULE PROVENÇALE N°4 &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; JONCTUM crème &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; TROXÉRUTINE RPG Générique &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Lambert Andréa</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; CÉPHYL &mdash; <span class="qte">x1</span><br>
+								apres le dejeuner &mdash; ACICLOVIR ARROW CONSEIL &mdash; <span class="qte">x2</span><br>
+								dans l'avant-midi &mdash; NAAXIAFREE &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; CARBOCISTÉINE HEXAL SANTÉ &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; PASSINÉVRYL &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; ASPIRINE UPSA 325 mg &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; ÉLUSANES SAULE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 12 <span class="chambre-info">(4 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Leclerc Sasha</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; GÉLULE PROVENÇALE N°4 &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; RUBIA COMPLEXE N°3 &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; ÉLUSANES VIGNE ROUGE &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; ARKOGÉLULES CHARBON VÉGÉTAL &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>De Smet Lucie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; INOD'AIL &mdash; <span class="qte">x2</span><br>
+								au dejeuner &mdash; ODDIBIL &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; ÉCONAZOLE WINTHROP ovule Générique &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; VITAMINE B12 AGUETTANT &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; GINKORGEL &mdash; <span class="qte">x3</span><br>
+								en fin de nuit &mdash; POCONÉOL N°13 &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit vide">
+							<td>3</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>4</td>
+							<td>Gauthier Marie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; DAZEN &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; OSTEOCAL &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; TERLOMEXIN &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; EXTRAIT AQUEUX DE BOULEAU &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; RHINUREFLEX &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+			</section>
+
+			<section class="aile">
+				<h2>Aile 4 &mdash; Domino</h2>
+				<div class="chambre">
+					<h3>Chambre 1 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Moreau Michel</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; CODOLIPRANE Adulte &mdash; <span class="qte">x2</span><br>
+								au dejeuner &mdash; DRAINACTIL &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; ÉLUSANES VALÉRIANE &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; PULMOSÉRUM &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; SANTANE F 10 &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Martin Yaël</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le diner &mdash; PARACÉTAMOL TEVA &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; BLACKOÏDS du Dr MEUR &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; NAAXIAFREE &mdash; <span class="qte">x3</span><br>
+								avant le souper &mdash; ÉLÉNOL &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; DOLITRAVEL &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; CANOL &mdash; <span class="qte">x3</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 2 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Vermeulen Jeanne</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le dejeuner &mdash; CALCIBRONAT &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; CLIPTOL &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; ARNICA BOIRON &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; HAVRIX &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; BÉNERVA &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; DOLIDON &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Lambert Camille</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; ASCORBATE DE CALCIUM RICHARD &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; ARKOGÉLULES BOUILLON BLANC &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; CALCIPRAT &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; ASPIRINE UPSA 325 mg &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 3 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Leroy Lucas</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								dans l'avant-midi &mdash; INFIBRAN &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; PHOLCODINE WINTHROP &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit vide">
+							<td>2</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 4 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dubois Hugo</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au dejeuner &mdash; MERCURIUS CYANATUS COMPLEXE N°43 &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; DROSERA COMPOSÉ BOIRON &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; CONTALAX &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; EFFERALGAN &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; ASPIRINE vitaminée B1 C DEROL &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; GASTRODRAINOL &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit vide">
+							<td>2</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 5 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Lemaire Julie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; PARACÉTAMOL CODÉINE ARROW 400 mg/20 mg &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; ANUSOL &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; DIOSMINE RATIOPHARM Générique &mdash; <span class="qte">x3</span><br>
+								au souper &mdash; CARBOCISTÉINE RATIOPHARM Générique &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; EXPANFEN Générique &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; POMMADE AU CALENDULA LHF &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; HOMÉOGÈNE 41 &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Robert Andréa</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								apres le souper &mdash; ÉCONAZOLE EG ovule Générique &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; VERASKIN &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; TROPHIRÈS suppositoire &mdash; <span class="qte">x3</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 6 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dupont Morgan</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; RHINADVIL &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; GEL RECTOPANBILINE &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; LOMEXIN crème &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; IMONOGAS &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; SCHOUM &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Evrard Adrien</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								apres le diner &mdash; LIDÈNE &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; AESCULUS COMPOSÉ BOIRON &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; GINKORGEL &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; PHLEBOSUP &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 7 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>De Smet Léa</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; POCONÉOL N°48 &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; RHINOFÉBRAL &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; GENCYDO &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; VITAMINE B12 BAYER &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>De Smet Aline</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le diner &mdash; JONCTUM crème &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; PARAMINAN 500 &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; CALTRATE &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; ÉOSINE COOPER &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; VERRUPAN &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; OSTEOCAL D3 &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; NICORETTE dispositif transdermique &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 8 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Michel Florence</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au diner &mdash; CATACOL &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; DULCILARMES &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; APHLOÏNE P &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; BRONCHOKOD Générique &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Petit Florence</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; GRIPGUARD &mdash; <span class="qte">x2</span><br>
+								dans l'avant-midi &mdash; MINOXIDIL ZYDUS &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; ÉLUSANES AIL &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; PARACÉTAMOL MERCK &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; ACTISOUFRE &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; PAROEX &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 9 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Wauters Anne</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; BAUME DES PYRÉNÉES &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; ASPROACCEL &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; LENICALM &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; SALICAIRINE &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; VECTRINE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>François Sarah</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; TISANE FRANKLIN &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; OLIGOSOL SOUFRE &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; ANY &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; CANOL &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; INOTYOL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 10 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Lambert Ariel</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; NITROL &mdash; <span class="qte">x2</span><br>
+								dans l'apres-midi &mdash; EXTRAIT AQUEUX DE PRÊLE &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; TISANE PROVENÇALE N°2 &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Denis Sarah</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; ACTISOUFRE &mdash; <span class="qte">x1</span><br>
+								apres le dejeuner &mdash; CLARADOL &mdash; <span class="qte">x3</span><br>
+								dans la soiree &mdash; NICOTINELL gomme &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; THIOPECTOL &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 11 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Leroy Pierre</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								dans l'avant-midi &mdash; FLÉBOSMIL Générique &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; BORIBEL N°17 urinaire &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; POCONÉOL N°75 &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; BIOCIDAN solution nasale &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; TONICALCIUM &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Robert Claude</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; TRIMÉTAZIDINE ALMUS Générique &mdash; <span class="qte">x2</span><br>
+								apres le dejeuner &mdash; ABBÉ CHAUPITRE N°67 &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; ANUSOL &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; PHLOROGLUCINOL QUALIMED Générique &mdash; <span class="qte">x3</span><br>
+								en milieu de nuit &mdash; LACTULOSE SANDOZ Générique &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 12 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Mathieu Julie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au diner &mdash; FORCICAL VITAMINE D3 &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; IPECA COMPOSÉ BOIRON &mdash; <span class="qte">x2</span><br>
+								dans la soiree &mdash; PHYTOGARGARISME &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; ESBERIVEN &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Lambert Sophie</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le diner &mdash; REMEX &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; EURONAC &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; ARKOGÉLULES KARAYA &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 13 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Colin Jeanne</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; BÉPANTHÈNE &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; CALCIPRAT &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; MERCRYL solution moussante &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Claes Sandrine</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au dejeuner &mdash; NICORETTE gomme &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; NISAPULVOL &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; CAMPEL &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; VICKS TOUX SÈCHE &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; ALCOOL MODIFIÉ COOPER &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; ALLERGOCOMOD &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; DRILL toux sèche &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 14 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Simon Pierre</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; ABBÉ CHAUPITRE N°23 &mdash; <span class="qte">x1</span><br>
+								au dejeuner &mdash; POCONÉOL N°2 &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; TRIMÉTAZIDINE MERCK Générique &mdash; <span class="qte">x3</span><br>
+								au diner &mdash; CARBOCISTÉINE RPG Générique &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; LOPÉRAMIDE HEXAL SANTÉ &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; POCONÉOL N°17 &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; COLLU-BLACHE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>De Smet Thierry</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le diner &mdash; PLASTÉNAN &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; MAGNÉSIUM GLYCOCOLLE LAFARGE &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; PHLÉBOCRÈME &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; RIBAMYLASE &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; ARNICA COMPLEXE N°1 &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 15 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Bernard Pierre</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; SULFURYL inhalant &mdash; <span class="qte">x1</span><br>
+								au dejeuner &mdash; AURÉOMYCINE MONOT &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; CONTRE-COUPS DE L'ABBÉ PERDRIGEON &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; MERCRYL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit vide">
+							<td>2</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+			</section>
+
+			<section class="aile">
+				<h2>Aile 5 &mdash; Azur</h2>
+				<div class="chambre">
+					<h3>Chambre 1 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Maes Paul</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; INOD'AIL &mdash; <span class="qte">x1</span><br>
+								au dejeuner &mdash; MINOXIDIL COOPER &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; PYRALVEX &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; HÉGOR ANTI-POUX &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; BRONCHODERMINE suppositoire &mdash; <span class="qte">x3</span><br>
+								en milieu de nuit &mdash; IBUPROFÈNE EG 200 mg Générique &mdash; <span class="qte">x3</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 2 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Vincent Michel</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au diner &mdash; AURUM COMPLEXE N°38 &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; FLUOGEL &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; GRINDELIA COMPLEXE N°58 &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; ZINCUM CYANIDUM COMPLEXE N°101 &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 3 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Renard Morgan</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; ISTAMYL gel &mdash; <span class="qte">x1</span><br>
+								dans l'avant-midi &mdash; LACTULOSE TÉVA Générique &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; UROPHYTUM &mdash; <span class="qte">x3</span><br>
+								apres le souper &mdash; GASTROCYNÉSINE &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; PHARMADOSE ALCOOL &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Collard Pauline</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; REINE-DES-PRÉS BOIRON &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; ENERGITUM &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; CALENDULA OFFICINALIS BOIRON &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 4 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Thomas Pierre</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; VAGOSTABYL &mdash; <span class="qte">x1</span><br>
+								apres le dejeuner &mdash; POCONÉOL N°11 &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; L 8 &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; BEPANTHEN crème &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; ARKOGÉLULES PENSÉE SAUVAGE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 5 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Fontaine Lucas</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au dejeuner &mdash; ÉLUSANES MILLEPERTUIS &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; BÉBÉGEL &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>De Smet Antoine</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								dans l'avant-midi &mdash; VITA-DERMACIDE &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; LACCODERME &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; DROSETUX &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; RENNIE DÉFLATINE &mdash; <span class="qte">x2</span><br>
+								en fin de nuit &mdash; RHINATUX &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 6 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Adam Robin</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; ASPIRINE vitaminée B1 C DEROL &mdash; <span class="qte">x1</span><br>
+								apres le dejeuner &mdash; HEXAPNEUMINE sirop Adulte et Enfant &mdash; <span class="qte">x2</span><br>
+								dans l'avant-midi &mdash; NAABAK &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; VOCADYS &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; PALIURYL &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; HÉPACLEM &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 8 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Durand Léa</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; NÉO-CODION sirop Nourrisson &mdash; <span class="qte">x1</span><br>
+								au dejeuner &mdash; PASSINÉVRYL &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; BACILOR &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; VITAMINE B6 RICHARD &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; IBUPROFÈNE BIOGARAN 200 mg Générique &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; DUPHALAC &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; SOLUTRICINE MAUX DE GORGE &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit occupe">
+							<td>2</td>
+							<td>Durand Claude</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le dejeuner &mdash; TRIMÉTAZIDINE WINTHROP Générique &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; MINCIFIT solution buvable &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; OLIGOSTIM CUIVRE &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; ANTHYLLINE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 9 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Leclerc Claude</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au dejeuner &mdash; ACÉTYLCYSTÉINE BIOGARAN &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; OLIGOSOL CUIVRE-OR-ARGENT &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; HEXTRIL bain de bouche &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; VARIVAX &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 11 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Richard Ariel</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								dans la soiree &mdash; EDISTON &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; POCONÉOL N°77 &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 12 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Mercier Yaël</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								au dejeuner &mdash; CACIT VITAMINE D3 &mdash; <span class="qte">x2</span><br>
+								dans l'avant-midi &mdash; DINACODE sirops Adulte et Enfant &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; MUCOLATOR &mdash; <span class="qte">x1</span><br>
+								en milieu de nuit &mdash; GLUCANTIME &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 13 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Moreau Noa</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								dans l'avant-midi &mdash; PEPSANE &mdash; <span class="qte">x2</span><br>
+								avant le diner &mdash; GASTROPAX &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; ADVIL Enfant et Nourrisson &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; POLYPIRINE &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; ÉLUSANES QUINQUINA &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; RÉGLISSE SAMBUCUS BOIRON &mdash; <span class="qte">x2</span><br>
+								en debut de nuit &mdash; STAGO &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 14 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Renard Catherine</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								avant le diner &mdash; ACTIVOX pommade &mdash; <span class="qte">x2</span><br>
+								au diner &mdash; OPO-VEINOGÈNE &mdash; <span class="qte">x3</span><br>
+								apres le diner &mdash; HUMEX EXPECTORANT &mdash; <span class="qte">x3</span><br>
+								dans l'apres-midi &mdash; PARACÉTAMOL TEVA &mdash; <span class="qte">x1</span><br>
+								apres le souper &mdash; DÉSINTEX-CHOLINE &mdash; <span class="qte">x3</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 16 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Simon François</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le dejeuner &mdash; BORIBEL N°8 sédative &mdash; <span class="qte">x3</span><br>
+								apres le diner &mdash; ABBÉ CHAUPITRE N°83 &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; EUVANOL &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; PARASIDOSE &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 17 <span class="chambre-info">(1 lit &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Laurent Julien</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								avant le diner &mdash; HISTO-FLUINE P &mdash; <span class="qte">x1</span><br>
+								apres le diner &mdash; PYRÉFLOR &mdash; <span class="qte">x2</span><br>
+								avant le souper &mdash; BIAFINE &mdash; <span class="qte">x2</span><br>
+								en milieu de nuit &mdash; DIASEPTYL &mdash; <span class="qte">x1</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 18 <span class="chambre-info">(2 lits &mdash; Hommes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>André Maxime</td>
+							<td><span class="badge-genre badge-M">M</span></td>
+							<td>
+								dans l'avant-midi &mdash; DERMOFENAC démangeaisons &mdash; <span class="qte">x1</span><br>
+								au diner &mdash; ASPIRINE vitamine C OBERLIN &mdash; <span class="qte">x1</span><br>
+								au souper &mdash; ÉLUSANES ARTICHAUT &mdash; <span class="qte">x2</span><br>
+								apres le souper &mdash; DOLISTAMINE &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; MUXOL solution buvable &mdash; <span class="qte">x1</span><br>
+								en fin de nuit &mdash; VASELINE AU CALENDULA BOIRON &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>H</td>
+						</tr>
+						<tr class="lit vide">
+							<td>2</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>H</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 19 <span class="chambre-info">(1 lit &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dupuis Yaël</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								au diner &mdash; ABBÉ CHAUPITRE N°18 &mdash; <span class="qte">x2</span><br>
+								apres le diner &mdash; OLIGOSTIM CUIVRE &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; ÉPHYDION goutte &mdash; <span class="qte">x1</span><br>
+								dans la soiree &mdash; OROMÉDINE MAUX DE GORGE &mdash; <span class="qte">x1</span><br>
+								en debut de nuit &mdash; ROMARINEX &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+				<div class="chambre">
+					<h3>Chambre 20 <span class="chambre-info">(2 lits &mdash; Femmes)</span></h3>
+					<table>
+						<tr><th>Lit</th><th>Patient</th><th>Genre</th><th>Prescriptions (moment &mdash; m&eacute;dicament &mdash; qte)</th><th>Admis</th></tr>
+						<tr class="lit occupe">
+							<td>1</td>
+							<td>Dumont Ariel</td>
+							<td><span class="badge-genre badge-F">F</span></td>
+							<td>
+								dans l'avant-midi &mdash; CALCIDOSE &mdash; <span class="qte">x1</span><br>
+								avant le diner &mdash; ARKOGÉLULES PARTENELLE &mdash; <span class="qte">x1</span><br>
+								dans l'apres-midi &mdash; ABBÉ CHAUPITRE N°79 &mdash; <span class="qte">x1</span><br>
+								avant le souper &mdash; OSMOGEL &mdash; <span class="qte">x2</span><br>
+								au souper &mdash; LACTULOSE QUALIMED Générique &mdash; <span class="qte">x2</span><br>
+							</td>
+							<td>F</td>
+						</tr>
+						<tr class="lit vide">
+							<td>2</td>
+							<td><span class="badge-vide">Disponible</span></td>
+							<td>&mdash;</td>
+							<td>&mdash;</td>
+							<td>F</td>
+						</tr>
+					</table>
+				</div>
+			</section>
+
+			<script>
+				function filtrer(type, btn)
+				{
+					document.querySelectorAll('#barre-filtre button')
+					    .forEach(function(b) { b.classList.remove('actif'); });
+					if (btn) btn.classList.add('actif');
+
+					let lits = document.querySelectorAll('.lit');
+					lits.forEach(function(lit)
+					{
+						lit.style.display = 'table-row';
+						if (type === 'occupes' && !lit.classList.contains('occupe'))
+						    lit.style.display = 'none';
+						if (type === 'vides' && !lit.classList.contains('vide'))
+						    lit.style.display = 'none';
+					});
+
+					document.querySelectorAll('.chambre').forEach(function(chambre)
+					{
+						let visible = chambre.querySelectorAll('.lit:not([style*="none"])');
+						chambre.style.display = visible.length ? '' : 'none';
+					});
+					document.querySelectorAll('.aile').forEach(function(aile)
+					{
+						let visible = aile.querySelectorAll('.chambre:not([style*="none"])');
+						aile.style.display = visible.length ? '' : 'none';
+					});
+
+					calculerStats();
+				}
+
+				function calculerStats()
+				{
+					let total   = document.querySelectorAll('.lit').length;
+					let occupes = document.querySelectorAll('.lit.occupe').length;
+					let vides   = document.querySelectorAll('.lit.vide').length;
+					document.getElementById('stats').innerHTML =
+					    'Total lits : <span>' + total   + '</span>'
+					  + ' &nbsp;|&nbsp; Occupés : <span style="color:#5dade2">' + occupes + '</span>'
+					  + ' &nbsp;|&nbsp; Libres : <span style="color:#58d68d">'  + vides   + '</span>';
+				}
+
+				calculerStats();
+			</script>
+		</main>
+		<footer>
+			<p>Document généré le 7/03/2026 à 8:13:42</p>
+		</footer>
+	</body>
+
+</html>
